@@ -1,27 +1,69 @@
 {
     "name": "padosoft/laravel-rebel-bridge-otpz",
-    "description": "Bridge to the otpz one-time-password package for Laravel Rebel.",
-    "keywords": ["laravel", "authentication", "padosoft", "rebel"],
+    "description": "Bridge the benbjurstrom/otpz email one-time-password package into Laravel Rebel step-up. Exposes OTP email magic-code as a step-up driver (AAL2, AMR otp). Part of padosoft/laravel-rebel-*.",
+    "keywords": ["laravel", "authentication", "otp", "one-time-password", "step-up", "padosoft", "rebel"],
     "homepage": "https://github.com/padosoft/laravel-rebel-bridge-otpz",
     "license": "MIT",
-    "authors": [ { "name": "Padosoft", "email": "support@padosoft.com", "homepage": "https://www.padosoft.com" } ],
+    "authors": [
+        {
+            "name": "Padosoft",
+            "email": "support@padosoft.com",
+            "homepage": "https://www.padosoft.com"
+        }
+    ],
     "require": {
         "php": "^8.3",
         "illuminate/contracts": "^12.0|^13.0",
         "illuminate/support": "^12.0|^13.0",
+        "padosoft/laravel-rebel-core": "^0.1",
+        "padosoft/laravel-rebel-step-up": "^0.1",
         "spatie/laravel-package-tools": "^1.92"
     },
     "require-dev": {
+        "benbjurstrom/otpz": "^0.7.0",
         "larastan/larastan": "^3.0",
         "laravel/pint": "^1.18",
         "orchestra/testbench": "^10.0|^11.0",
         "pestphp/pest": "^4.0",
         "pestphp/pest-plugin-laravel": "^4.0"
     },
-    "autoload": { "psr-4": { "Padosoft\\Rebel\\Bridge\\Otpz\\": "src/" } },
-    "autoload-dev": { "psr-4": { "Padosoft\\Rebel\\Bridge\\Otpz\\Tests\\": "tests/" } },
-    "extra": { "laravel": { "providers": [ "Padosoft\\Rebel\\Bridge\\Otpz\\RebelOtpzBridgeServiceProvider" ] } },
-    "config": { "sort-packages": true, "allow-plugins": { "pestphp/pest-plugin": true, "phpstan/extension-installer": true } },
+    "suggest": {
+        "benbjurstrom/otpz": "Enables the OTP email one-time-password step-up driver. Requires the otpz migrations and the Otpable interface on the user model."
+    },
+    "autoload": {
+        "psr-4": {
+            "Padosoft\\Rebel\\Bridge\\Otpz\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Padosoft\\Rebel\\Bridge\\Otpz\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Padosoft\\Rebel\\Bridge\\Otpz\\RebelOtpzBridgeServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "phpstan": "phpstan analyse --memory-limit=512M",
+        "pint": "pint",
+        "check": [
+            "@pint --test",
+            "@phpstan",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true,
+            "phpstan/extension-installer": true
+        }
+    },
     "minimum-stability": "stable",
     "prefer-stable": true
 }
