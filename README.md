@@ -1,3 +1,5 @@
+> Official documentation: https://doc.laravel-rebel.padosoft.com
+
 <img src="resources/screenshoots/Laravel-Rebel-banner.png" alt="Laravel Rebel banner">
 
 # laravel-rebel-bridge-otpz
@@ -326,3 +328,4 @@ composer test && composer phpstan && composer pint -- --test
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
